@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Banking System</h1>
+            <nav>
+                <button id="viewAccountsBtn">View Accounts</button>
+                <button id="createAccountBtn">Create Account</button>
+                <button id="depositBtn">Deposit</button>
+                <button id="withdrawBtn">Withdraw</button>
+                <button id="transferBtn">Transfer</button>
+                <button id="viewTransactionsBtn">View Transactions</button>
+            </nav>
+        </header>
+
+        <main id="mainContent">
+            <!-- Dynamic content will be loaded here -->
+            <div class="welcome-message">
+                <h2>Welcome to the Banking System</h2>
+                <p>Please select an option from the menu above to get started.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="createAccountModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="createAccountForm">
+                <div class="form-group">
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="accountType">Account Type:</label>
+                    <select id="accountType" required>
+                        <option value="SAVINGS">Savings</option>
+                        <option value="CURRENT">Current</option>
+                        <option value="FIXED_DEPOSIT">Fixed Deposit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="initialDeposit">Initial Deposit:</label>
+                    <input type="number" id="initialDeposit" min="0" step="0.01" required>
+                </div>
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Deposit Money</h2>
+            <form id="depositForm">
+                <div class="form-group">
+                    <label for="depositAccount">Account Number:</label>
+                    <input type="text" id="depositAccount" required>
+                </div>
+                <div class="form-group">
+                    <label for="depositAmount">Amount:</label>
+                    <input type="number" id="depositAmount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="depositDescription">Description (Optional):</label>
+                    <input type="text" id="depositDescription">
+                </div>
+                <button type="submit">Deposit</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Withdraw Money</h2>
+            <form id="withdrawForm">
+                <div class="form-group">
+                    <label for="withdrawAccount">Account Number:</label>
+                    <input type="text" id="withdrawAccount" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawAmount">Amount:</label>
+                    <input type="number" id="withdrawAmount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawDescription">Description (Optional):</label>
+                    <input type="text" id="withdrawDescription">
+                </div>
+                <button type="submit">Withdraw</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Transfer Money</h2>
+            <form id="transferForm">
+                <div class="form-group">
+                    <label for="fromAccount">From Account:</label>
+                    <input type="text" id="fromAccount" required>
+                </div>
+                <div class="form-group">
+                    <label for="toAccount">To Account:</label>
+                    <input type="text" id="toAccount" required>
+                </div>
+                <div class="form-group">
+                    <label for="transferAmount">Amount:</label>
+                    <input type="number" id="transferAmount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="transferDescription">Description (Optional):</label>
+                    <input type="text" id="transferDescription">
+                </div>
+                <button type="submit">Transfer</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="transactionsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Account Transactions</h2>
+            <div class="form-group">
+                <label for="transactionsAccount">Account Number:</label>
+                <input type="text" id="transactionsAccount" required>
+                <button id="viewTransactionsBtn2">View Transactions</button>
+            </div>
+            <div id="transactionsList">
+                <!-- Transactions will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
